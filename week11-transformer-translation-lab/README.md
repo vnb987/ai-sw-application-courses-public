@@ -53,6 +53,20 @@ the model with `attn_implementation="eager"` to avoid this. If your
 Colab run ever shows empty/missing attention plots after you change the
 model-loading cell, check that this argument is still there.
 
+### A heads-up on the `transformers` version
+
+`transformers` 5.x made sweeping changes to how it handles translation
+models (it removed the dedicated `"translation"` pipeline task
+entirely). With that version, the pretrained Transformer loads
+correctly (right architecture, right parameter count, no errors) but
+produces garbled, unrelated-to-the-input output — the checkpoint itself
+is fine, something changed under the hood in how `generate()` drives an
+encoder-decoder model like this one. Part 0's setup cell pins
+`transformers==4.57.6` (the last stable pre-5.x release) to avoid this.
+If you ever see nonsense translations again, check `transformers.__version__`
+first — Kaggle/Colab sometimes have a newer version pre-installed that
+`pip install` won't downgrade until you restart the runtime.
+
 ## Open in Colab
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vnb987/ai-sw-application-courses/blob/main/week11-transformer-translation-lab/project.ipynb)
