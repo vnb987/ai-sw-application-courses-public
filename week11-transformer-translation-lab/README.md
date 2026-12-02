@@ -14,9 +14,10 @@ the same job — English → Korean translation.
 1. **Part 1 — LSTM vs. Transformer** — a 2-layer bidirectional-LSTM
    encoder/decoder with attention (trained from scratch in the notebook,
    on the same Tatoeba-based English-Korean data as Week 10) is compared
-   against `Helsinki-NLP/opus-mt-tc-big-en-ko`, a real pretrained
-   MarianMT Transformer, on 5 example sentences — translation quality,
-   parameter count, and GPU-synchronized inference latency.
+   against `facebook/nllb-200-distilled-600M` (Meta's NLLB-200, used in
+   its English→Korean direction), a real pretrained Transformer, on 5
+   example sentences — translation quality, parameter count, and
+   GPU-synchronized inference latency.
 2. **Part 2 — Encoder Self-Attention** — visualize every attention head
    of a chosen encoder layer as a grid of heatmaps, showing which source
    words each word "looks at."
@@ -45,27 +46,35 @@ itself part of the lesson.
 
 ### A heads-up on model loading
 
-Loading `Helsinki-NLP/opus-mt-tc-big-en-ko` with the default attention
-backend silently returns **empty** attention weights when you ask for
+Loading the pretrained Transformer with the default attention backend
+silently returns **empty** attention weights when you ask for
 `output_attentions=True` (modern `transformers` defaults to a fused SDPA
 kernel that doesn't expose per-head weights) — Part 0 explicitly loads
 the model with `attn_implementation="eager"` to avoid this. If your
 Colab run ever shows empty/missing attention plots after you change the
 model-loading cell, check that this argument is still there.
 
-### A heads-up on the `transformers` version
+### Why NLLB-200, not a Helsinki-NLP/OPUS-MT model
 
-`transformers` 5.x made sweeping changes to how it handles translation
-models (it removed the dedicated `"translation"` pipeline task
-entirely). With that version, the pretrained Transformer loads
-correctly (right architecture, right parameter count, no errors) but
-produces garbled, unrelated-to-the-input output — the checkpoint itself
-is fine, something changed under the hood in how `generate()` drives an
-encoder-decoder model like this one. Part 0's setup cell pins
-`transformers==4.57.6` (the last stable pre-5.x release) to avoid this.
-If you ever see nonsense translations again, check `transformers.__version__`
-first — Kaggle/Colab sometimes have a newer version pre-installed that
-`pip install` won't downgrade until you restart the runtime.
+The notebook originally used `Helsinki-NLP/opus-mt-tc-big-en-ko`. On
+closer testing it turned out to produce fluent-sounding but completely
+input-independent Korean (e.g. "I love you." → "미국 92대 장군." — "US
+92nd general.") — and this happened identically whether loaded with
+`transformers` 5.20, pinned to the last stable 4.57.6, or called
+through Hugging Face's own official `pipeline("translation", ...)`
+with zero custom code. Since the checkpoint loaded correctly in every
+other respect (right architecture, right parameter count, no warnings)
+and the output was identical across completely different library
+versions, the problem isn't the library version or our generation
+code — it points at the checkpoint's published weights themselves
+(most likely a broken cross-attention connection between encoder and
+decoder). `facebook/nllb-200-distilled-600M`, tested the same way,
+produces correct (if imperfect) Korean, so the notebook uses it
+instead. Part 0 pins `transformers==4.57.6` simply because that's the
+exact version this was verified against, not because of any version-
+specific bug — if you need a newer `transformers` for something else,
+it's worth re-testing translation quality before assuming it still
+works.
 
 ## Open in Colab
 
