@@ -21,11 +21,15 @@ You'll:
   ReLU** activations across different depths/widths to see vanishing
   gradients in action
 - Walk through PyTorch's core building blocks (`nn.Linear`, activation
-  modules, `nn.Sequential`, `torch.optim`) one at a time, then rebuild the
-  same MLP with them in a fraction of the code — plus a look at `Conv2d`,
+  modules, `nn.Sequential`, `torch.optim`, plus a learning-rate
+  **scheduler**) one at a time, then rebuild the same MLP with them in a
+  fraction of the code — plus a look at `Conv2d`, `BatchNorm2d`/`Dropout`,
   `Softmax`, and `MultiheadAttention`
 - Combine those blocks into your own architecture — a CNN backbone feeding a
   Transformer encoder — and train it on real CIFAR-10 images
+- Write your own `Dataset` subclass (`__len__`/`__getitem__`) instead of
+  relying only on built-in ones, and confirm it plugs into `DataLoader` the
+  same way
 - Save a trained model and reload it, resume training from a checkpoint
   (fine-tuning), do a light transfer-learning pass with a pretrained
   ResNet18 (Week 9 covers feature-extraction vs. fine-tuning in much more
