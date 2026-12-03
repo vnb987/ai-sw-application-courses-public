@@ -1,30 +1,48 @@
 # Week 7 — PyTorch Basics
 
-**Lecture theme:** Getting comfortable with tensors and autograd before
-building real neural networks.
+**Lecture theme:** A full tour of the PyTorch workflow, end to end — from
+tensors and autograd, through building your own architectures out of
+`nn.Module` blocks, to saving, fine-tuning, transfer-learning, and exporting
+a trained model.
 
-## Project: Tensors & Autograd
+## Project: From Tensors to a Deployable Model
 
-So far scikit-learn has done all the heavy lifting for us (`.fit()` did
-everything). Starting next week, we build networks ourselves with
-**PyTorch** — so before touching a real network, this week is just about the
-two building blocks everything else sits on.
+This week is a single, long tutorial notebook rather than one project. It's
+meant as a map of everything PyTorch can do before Week 8 and Week 9 go much
+deeper into MLPs and CNNs specifically.
 
 You'll:
-- Learn what a `Tensor` is, and the handful of options (`dtype`, `device`,
-  `requires_grad`) you'll actually use
-- Watch `requires_grad=True` + `.backward()` compute a real gradient
-- Fit a straight line (`y = w·x + b`) to noisy data using **nothing but
-  autograd** — forward pass → loss → backward pass → manual weight update,
-  by hand, before `nn.Module` and optimizers hide those four steps starting
-  in Week 8
+- Learn what a `Tensor` is, watch `requires_grad=True` + `.backward()`
+  compute a real gradient, and fit a straight line (`y = w·x + b`) to noisy
+  data using **nothing but autograd** — forward → loss → backward → update,
+  by hand
+- Build an MLP from scratch (your own weight/bias tensors, your own training
+  loop) on a 2D non-linear classification dataset, and compare **Sigmoid vs.
+  ReLU** activations across different depths/widths to see vanishing
+  gradients in action
+- Walk through PyTorch's core building blocks (`nn.Linear`, activation
+  modules, `nn.Sequential`, `torch.optim`) one at a time, then rebuild the
+  same MLP with them in a fraction of the code — plus a look at `Conv2d`,
+  `Softmax`, and `MultiheadAttention`
+- Combine those blocks into your own architecture — a CNN backbone feeding a
+  Transformer encoder — and train it on real CIFAR-10 images
+- Save a trained model and reload it, resume training from a checkpoint
+  (fine-tuning), do a light transfer-learning pass with a pretrained
+  ResNet18 (Week 9 covers feature-extraction vs. fine-tuning in much more
+  depth), and export your model to **ONNX** for framework-independent
+  inference
 
 ## Open in Colab
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vnb987/ai-sw-application-courses/blob/main/week07-pytorch-basics/project.ipynb)
 
+A GPU runtime is recommended for the CIFAR-10 and transfer-learning sections.
+
 ## Try it yourself
 
 Change the learning rate to see training diverge or crawl, add more noise to
-the data, or extend the fit from a line to a quadratic (`y = w2*x^2 + w1*x + b`)
-using the exact same four steps.
+the line-fitting data, extend the fit from a line to a quadratic, try a third
+activation function (`torch.tanh`) in the decision-boundary comparison, or
+unfreeze part of the pretrained ResNet18's backbone in the transfer-learning
+section and see how much the trainable parameter count — and the result —
+changes.
