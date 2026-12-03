@@ -35,6 +35,10 @@ You'll:
   ResNet18 (Week 9 covers feature-extraction vs. fine-tuning in much more
   depth), and export your model to **ONNX** for framework-independent
   inference
+- See that the exact same `from_pretrained` → `.to(device)` → forward-pass
+  pattern used for ResNet18 also works for a real LLM — load
+  **Qwen2.5-1.5B-Instruct** (ungated, no Hugging Face login needed) and have
+  an actual conversation with it (Week 13 goes much deeper into LLMs)
 
 ## Open in Colab
 
