@@ -44,7 +44,18 @@ You'll:
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vnb987/ai-sw-application-courses/blob/main/week07-pytorch-basics/project.ipynb)
 
-A GPU runtime is recommended for the CIFAR-10 and transfer-learning sections.
+A GPU runtime is recommended for the CIFAR-10, transfer-learning, and LLM
+sections.
+
+## Open in Kaggle (if Colab GPUs are unavailable)
+
+[![Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/vnb987/ai-sw-application-courses-public/blob/main/week07-pytorch-basics/project.ipynb)
+
+Kaggle Notebooks give a free GPU (with a weekly quota) and are a good
+fallback when Colab won't assign one. After it opens, turn on a GPU under
+**Settings > Accelerator** before running. (This button points at the
+public mirror of this repo, since Kaggle's importer can't reach a
+private one — the content is identical.)
 
 ## Try it yourself
 
