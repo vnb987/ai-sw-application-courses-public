@@ -13,18 +13,21 @@ deeper into MLPs and CNNs specifically.
 
 You'll:
 - Learn what a `Tensor` is, watch `requires_grad=True` + `.backward()`
-  compute a real gradient, and fit a straight line (`y = w·x + b`) to noisy
-  data using **nothing but autograd** — forward → loss → backward → update,
-  by hand
+  compute a real gradient, and get comfortable reshaping tensors
+  (`view`/`reshape`/`transpose`/`permute`/`contiguous`) — including the
+  classic "use `.reshape(...)` instead" error and why it happens
+- Fit a straight line (`y = w·x + b`) to noisy data using **nothing but
+  autograd** — forward → loss → backward → update, by hand
 - Build an MLP from scratch (your own weight/bias tensors, your own training
   loop) on a 2D non-linear classification dataset, and compare **Sigmoid vs.
   ReLU** activations across different depths/widths to see vanishing
   gradients in action
 - Walk through PyTorch's core building blocks (`nn.Linear`, activation
   modules, `nn.Sequential`, `torch.optim`, plus a learning-rate
-  **scheduler**) one at a time, then rebuild the same MLP with them in a
-  fraction of the code — plus a look at `Conv2d`, `BatchNorm2d`/`Dropout`,
-  `Softmax`, and `MultiheadAttention`
+  **scheduler** and predefined **loss classes** like `nn.BCEWithLogitsLoss`)
+  one at a time, then rebuild the same MLP with them in a fraction of the
+  code — plus a look at `Conv2d`, `BatchNorm2d`/`Dropout`, `Softmax`,
+  `Embedding`, and `MultiheadAttention`
 - Combine those blocks into your own architecture — a CNN backbone feeding a
   Transformer encoder — and train it on real CIFAR-10 images
 - Write your own `Dataset` subclass (`__len__`/`__getitem__`) instead of
