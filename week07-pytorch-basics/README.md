@@ -2,8 +2,7 @@
 
 **Lecture theme:** A full tour of the PyTorch workflow, end to end — from
 tensors and autograd, through building your own architectures out of
-`nn.Module` blocks, to saving, fine-tuning, transfer-learning, and exporting
-a trained model.
+`nn.Module` blocks, to saving, fine-tuning, and exporting a trained model.
 
 ## Project: From Tensors to a Deployable Model
 
@@ -26,17 +25,12 @@ You'll:
   modules, `nn.Sequential`, `torch.optim`, plus a learning-rate
   **scheduler** and predefined **loss classes** like `nn.BCEWithLogitsLoss`)
   one at a time, then rebuild the same MLP with them in a fraction of the
-  code — plus a look at `Conv2d`, `BatchNorm2d`/`Dropout`, `Softmax`,
-  `Embedding`, and `MultiheadAttention`
+  code — plus a look at `Conv2d`, `Softmax`, `Embedding`, and
+  `MultiheadAttention`
 - Combine those blocks into your own architecture — a CNN backbone feeding a
   Transformer encoder — and train it on real CIFAR-10 images
-- Write your own `Dataset` subclass (`__len__`/`__getitem__`) instead of
-  relying only on built-in ones, and confirm it plugs into `DataLoader` the
-  same way
 - Save a trained model and reload it, resume training from a checkpoint
-  (fine-tuning), do a light transfer-learning pass with a pretrained
-  ResNet18 (Week 9 covers feature-extraction vs. fine-tuning in much more
-  depth), and export your model to **ONNX** for framework-independent
+  (fine-tuning), and export your model to **ONNX** for framework-independent
   inference
 - See that the exact same `from_pretrained` → `.to(device)` → forward-pass
   pattern used for ResNet18 also works for a real LLM — load
@@ -47,8 +41,7 @@ You'll:
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vnb987/ai-sw-application-courses/blob/main/week07-pytorch-basics/project.ipynb)
 
-A GPU runtime is recommended for the CIFAR-10, transfer-learning, and LLM
-sections.
+A GPU runtime is recommended for the CIFAR-10 and LLM sections.
 
 ## Open in Kaggle (if Colab GPUs are unavailable)
 
@@ -63,8 +56,6 @@ private one — the content is identical.)
 ## Try it yourself
 
 Change the learning rate to see training diverge or crawl, add more noise to
-the line-fitting data, extend the fit from a line to a quadratic, try a third
-activation function (`torch.tanh`) in the decision-boundary comparison, or
-unfreeze part of the pretrained ResNet18's backbone in the transfer-learning
-section and see how much the trainable parameter count — and the result —
-changes.
+the line-fitting data, extend the fit from a line to a quadratic, or try a
+third activation function (`torch.tanh`) in the decision-boundary
+comparison.
