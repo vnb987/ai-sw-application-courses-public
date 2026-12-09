@@ -32,7 +32,7 @@ No local installation is required. If a student prefers to run notebooks locally
 | 9 | Convolutional neural networks (CNN) | [CNN Hands-On Lab](week09-cnn-image-classification/): pretrained ResNet18 image classification → transfer learning (feature extraction vs. fine-tuning) on Oxford-IIIT Pet → object detection with YOLO | torch, torchvision, ultralytics |
 | 10 | RNN, LSTM, GRU | [Image Captioning, Text-to-Speech & Translation](week10-rnn-lstm-gru/): CNN+LSTM image captioning, pretrained Tacotron2 TTS, GRU seq2seq+attention translation vs. Google Translate | torch, torchaudio, deep-translator |
 | 11 | Transformers (self-attention, positional encoding) | [Transformer Machine Translation Lab](week11-transformer-translation-lab/): LSTM vs. pretrained Transformer, attention visualization, positional-encoding ablation | torch, transformers |
-| 12 | Recurrent neural networks (RNN) | [Name Generator with a Character-Level LSTM](week12-rnn-name-generator/) | torch |
+| 12 | Generative Pre-trained Transformer (GPT) internals & generative models | [Modern Generative AI Systems](week12-generative-ai-systems/): 3 instructor-led demos — (1) LLM quantization + GSM8K accuracy + speculative decoding, (2) RAG + LoRA + multi-modal + agentic AI, (3) GAN → Diffusion on CIFAR-10 | transformers, bitsandbytes, peft, faiss, diffusers |
 | 13 | LLMs & agentic AI | [Build a Local LLM Chatbot & Tool-Using Agent](week13-llm-agentic-ai/) | transformers |
 | 14 | Reinforcement learning basics | [Teaching an Agent to Escape a Frozen Lake](week14-reinforcement-learning/): tabular Q-learning | gymnasium |
 | 15 | **Final exam** (covers weeks 8–14) | [Exam info](week15-final-exam/) | — |
