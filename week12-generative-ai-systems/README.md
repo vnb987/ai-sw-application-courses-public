@@ -24,7 +24,7 @@ no API keys, no paid services.
 Loads `Qwen2.5-1.5B-Instruct` in three precisions (FP16/BF16, INT8, INT4) and
 compares memory, latency, and — using a 100-problem **GSM8K** subset — actual
 reasoning **accuracy**. Then demonstrates **speculative decoding** (a small
-`Qwen2.5-0.5B` draft model + the 1.5B target model) and visualizes which draft
+`Qwen2.5-0.5B` draft model + a 3B target model) and visualizes which draft
 tokens get accepted vs. rejected.
 
 ## Part 4-8 — Building LLM Applications
